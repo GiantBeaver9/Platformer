@@ -274,9 +274,9 @@ class Flag:
 def build_level(level_num):
     """Return (tiles, coins, enemies, moving_platforms, flag, player_start, level_width)."""
 
-    if level_num == 1:
-        # Simple introductory level
-        layout = [
+    layouts = {
+        # Level 1 — Gentle introduction: flat ground, few gaps, 1 enemy
+        1: [
             "                                                            F   ",
             "                                                           ===  ",
             "                                                                ",
@@ -287,9 +287,9 @@ def build_level(level_num):
             "   P     ===              C   ===         ===                   ",
             "  ===          E        =====    E                              ",
             "======  ====  ======  ========  ====  ====  ====  ====  ========",
-        ]
-    elif level_num == 2:
-        layout = [
+        ],
+        # Level 2 — Learning to jump: wider gaps, a few more enemies
+        2: [
             "                                                                       F   ",
             "                                                                      ===  ",
             "                                                       C                   ",
@@ -300,21 +300,140 @@ def build_level(level_num):
             "  ===        ====                                                           ",
             "      E          E    C      E      E                 E                     ",
             "====  ====  ========  ==  ========  ====  ====  ====  ====  ====  ==========",
-        ]
-    else:
-        # Level 3 — hardest
-        layout = [
+        ],
+        # Level 3 — Vertical challenge: tall jumps, stacked platforms
+        3: [
+            "                                                                     F   ",
+            "                                                                    ===  ",
+            "                                                              ===        ",
+            "                                                        ===              ",
+            "                                               C  ===                    ",
+            "              C          C          C     ===                             ",
+            "   P     ===  ===   ===  ===   ===  ===                                  ",
+            "  ===                                       E                            ",
+            "      E          E          E          ====   ====                       ",
+            "====  ====  ====  ====  ====  ====  ====  ====  ====  ====  =============",
+        ],
+        # Level 4 — Enemy gauntlet: lots of patrolling enemies on flat ground
+        4: [
+            "                                                                           F   ",
+            "                                                                          ===  ",
+            "                                                                               ",
+            "                                    C                         C                 ",
+            "           C        C         C   =====  C          C       ===                 ",
+            "   P      ===      ===       === E     E ===       ===                          ",
+            "  ===  E       E         E            E        E        E                       ",
+            "                                                                                ",
+            "     E     E      E     E      E     E     E      E     E      E                ",
+            "====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ========",
+        ],
+        # Level 5 — Floating islands: platforms with big gaps below
+        5: [
             "                                                                              F   ",
             "                                                                             ===  ",
-            "                                              C   C                               ",
-            "                                             =======       ====                   ",
-            "             C                     ===                          ===                ",
-            "   P      C    C  E     C                E      C                                 ",
-            "  ===   =====  ====   =====  ===       =====  =====  ===  ===                     ",
-            "               E         E       ====                         ===                  ",
-            "     E      E      E        E       E      E     E      E         E               ",
-            "===  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ======",
-        ]
+            "                                                                                  ",
+            "                                                        C                         ",
+            "         C                C                 C          ===       ===               ",
+            "   P    ===     C        ===    C          ===   E                                 ",
+            "  ===          ===  E          ===   E                                             ",
+            "                                                                                  ",
+            "                                                                                  ",
+            "===                                                                          =====",
+        ],
+        # Level 6 — The descent: platforms going down then back up
+        6: [
+            "   P                                                                          F   ",
+            "  ===                                                                        ===  ",
+            "       ===  C                                                          ===        ",
+            "              ===                                                 ===             ",
+            "          E      ===  C                                     ===                   ",
+            "                        ===                           ===                         ",
+            "                    E      ===   C              ===                               ",
+            "                                  ===     ===                                     ",
+            "                              E      === E    E                                   ",
+            "                                       ====  ====  ====  ====  ====  =============",
+        ],
+        # Level 7 — Moving platform focus: gaps bridged by moving platforms
+        7: [
+            "                                                                              F   ",
+            "                                                                             ===  ",
+            "                                                                                  ",
+            "                                                        C                         ",
+            "              C                  C            C        ===                         ",
+            "   P         ===      C         ===          ===                                  ",
+            "  ===    E          ====    E           E                    E                     ",
+            "                                                                                  ",
+            "     E                   E           E            E                               ",
+            "====  ====         ====         ====         ====         ====         ====  ======",
+        ],
+        # Level 8 — Stairway to heaven: ascending staircase with enemies
+        8: [
+            "                                                                                  F   ",
+            "                                                                                 ===  ",
+            "                                                                           ===        ",
+            "                                                                C    ===              ",
+            "                                                          ===  ===                    ",
+            "                                              C     ===                               ",
+            "   P                               C    ===   ===                                     ",
+            "  ===  C              C       ===  ===              E                                 ",
+            "      ===   C   ===  ===  E                    ====                                   ",
+            "====  === E === ===                                   ====  ====  ====  ==============",
+        ],
+        # Level 9 — Zigzag: back and forth platforming
+        9: [
+            "                                                                                       F   ",
+            "                                                                                      ===  ",
+            "                                                                                           ",
+            "                                                                             C   ===       ",
+            "         C                                                              ===                ",
+            "   P    ===                    C       C           C          C     ===                     ",
+            "  ===         ===  C     ===  ===     ===    ===  ===   ===  ===                            ",
+            "          E        ===            E             E          E                                ",
+            "     E                       E          E                        E        E                 ",
+            "====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ====  ========",
+        ],
+        # Level 10 — The pit run: long stretches with pits and fast enemies
+        10: [
+            "                                                                                            F   ",
+            "                                                                                           ===  ",
+            "                                                                                                ",
+            "                                                                              C                 ",
+            "              C            C             C            C           C           ===                ",
+            "   P         ===          ===           ===          ===         ===     ===                     ",
+            "  ===    E          E           E             E           E                                     ",
+            "                                                                                                ",
+            "     E          E          E           E           E          E          E                      ",
+            "====  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ==========",
+        ],
+        # Level 11 — Sky fortress: high platforms, long falls, tight jumps
+        11: [
+            "   P              C                   C                    C                               F   ",
+            "  ===   ===      ===        ===      ===       ===        ===       ===       ===         ===  ",
+            "            ===       ===        ===       ===       ===        ===       ===                  ",
+            "        E         E          E          E         E          E          E                      ",
+            "                                                                                               ",
+            "                                                                                               ",
+            "                                                                                               ",
+            "                                                                                               ",
+            "                                                                                               ",
+            "                                                                                          =====",
+        ],
+        # Level 12 — Final gauntlet: everything combined, long and hard
+        12: [
+            "                                                                                                          F   ",
+            "                                                                                                         ===  ",
+            "                                                                                                              ",
+            "                                                                                        C         ===        ",
+            "              C                  C            C           C          C          C       ===                    ",
+            "   P     C   ===   C     C      ===     C    ===    C    ===   C    ===   C    ===  E                          ",
+            "  ===   === E    E ===  ===  E       E      E    E      E    E         E                    E                 ",
+            "                                                                                                              ",
+            "     E          E          E          E          E          E          E          E              E             ",
+            "====  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ===  ==========",
+        ],
+    }
+
+    layout = layouts.get(level_num, layouts[12])
 
     tiles = []
     coins = []
@@ -338,17 +457,58 @@ def build_level(level_num):
             elif ch == "F":
                 flag = Flag(x, y)
 
-    # Add some moving platforms per level
+    # Moving platforms per level — more and faster as levels progress
     moving_platforms = []
     if level_num == 1:
         moving_platforms.append(MovingPlatform(600, 280, 80, 100, "x", 1))
     elif level_num == 2:
         moving_platforms.append(MovingPlatform(400, 240, 80, 80, "y", 1))
         moving_platforms.append(MovingPlatform(900, 200, 80, 120, "x", 1.5))
-    else:
+    elif level_num == 3:
         moving_platforms.append(MovingPlatform(500, 180, 80, 100, "y", 1.2))
-        moving_platforms.append(MovingPlatform(800, 250, 80, 120, "x", 1.5))
-        moving_platforms.append(MovingPlatform(1100, 160, 60, 80, "y", 1))
+        moving_platforms.append(MovingPlatform(900, 250, 80, 120, "x", 1.5))
+    elif level_num == 4:
+        moving_platforms.append(MovingPlatform(300, 200, 80, 80, "y", 1))
+        moving_platforms.append(MovingPlatform(700, 180, 80, 100, "x", 1.5))
+    elif level_num == 5:
+        # Floating islands — moving platforms are essential for crossing
+        moving_platforms.append(MovingPlatform(280, 300, 80, 140, "x", 1.2))
+        moving_platforms.append(MovingPlatform(600, 260, 80, 120, "x", 1.3))
+        moving_platforms.append(MovingPlatform(1000, 220, 70, 100, "y", 1))
+    elif level_num == 6:
+        moving_platforms.append(MovingPlatform(200, 200, 80, 100, "y", 1))
+        moving_platforms.append(MovingPlatform(600, 300, 80, 80, "x", 1.5))
+    elif level_num == 7:
+        # Moving platform focus level — many platforms bridge gaps
+        moving_platforms.append(MovingPlatform(240, 300, 80, 160, "x", 1.2))
+        moving_platforms.append(MovingPlatform(520, 260, 80, 120, "x", 1.4))
+        moving_platforms.append(MovingPlatform(800, 300, 80, 140, "x", 1.3))
+        moving_platforms.append(MovingPlatform(1100, 240, 80, 100, "y", 1.5))
+    elif level_num == 8:
+        moving_platforms.append(MovingPlatform(400, 240, 70, 100, "y", 1.3))
+        moving_platforms.append(MovingPlatform(700, 200, 70, 80, "y", 1.5))
+    elif level_num == 9:
+        moving_platforms.append(MovingPlatform(350, 240, 80, 100, "x", 1.5))
+        moving_platforms.append(MovingPlatform(750, 200, 80, 120, "x", 1.5))
+        moving_platforms.append(MovingPlatform(1100, 180, 70, 80, "y", 1.2))
+    elif level_num == 10:
+        # Fast moving platforms over pits
+        moving_platforms.append(MovingPlatform(250, 280, 70, 80, "x", 2))
+        moving_platforms.append(MovingPlatform(550, 280, 70, 80, "x", 2))
+        moving_platforms.append(MovingPlatform(850, 260, 70, 80, "y", 1.5))
+        moving_platforms.append(MovingPlatform(1150, 280, 70, 80, "x", 2))
+    elif level_num == 11:
+        # Sky fortress — vertical moving platforms to help reach high areas
+        moving_platforms.append(MovingPlatform(300, 100, 60, 200, "y", 1.2))
+        moving_platforms.append(MovingPlatform(700, 80, 60, 180, "y", 1.4))
+        moving_platforms.append(MovingPlatform(1100, 100, 60, 200, "y", 1.3))
+    elif level_num == 12:
+        # Final gauntlet — everything
+        moving_platforms.append(MovingPlatform(300, 260, 70, 120, "x", 1.5))
+        moving_platforms.append(MovingPlatform(600, 200, 70, 100, "y", 1.8))
+        moving_platforms.append(MovingPlatform(900, 260, 70, 120, "x", 2.0))
+        moving_platforms.append(MovingPlatform(1200, 180, 60, 100, "y", 1.5))
+        moving_platforms.append(MovingPlatform(1500, 260, 70, 120, "x", 2.0))
 
     return tiles, coins, enemies, moving_platforms, flag, player_start, level_width
 
@@ -602,7 +762,7 @@ def main():
     pygame.display.set_caption("Platformer Adventure")
     clock = pygame.time.Clock()
 
-    total_levels = 3
+    total_levels = 12
     current_level = 1
     state = "menu"  # menu, playing, gameover, win
 
